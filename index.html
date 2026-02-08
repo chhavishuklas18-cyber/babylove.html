@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For My Love 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family:cursive;
+  text-align:center;
+  background:linear-gradient(135deg,#ff9a9e,#fecfef);
+  overflow-x:hidden;
+}
+
+.page{display:none;padding:40px;}
+.active{display:block;}
+
+h1{color:white;text-shadow:0 0 20px red;}
+
+button{
+  padding:12px 25px;
+  margin:10px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 0 15px pink;
+}
+
+.teddy{font-size:90px; animation:float 2s infinite ease-in-out;}
+@keyframes float{50%{transform:translateY(-15px);}}
+
+/* Gallery */
+.gallery{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+}
+
+.gallery img{
+  width:160px;
+  height:200px;
+  object-fit:cover;
+  border-radius:20px;
+  transition:.3s;
+  box-shadow:0 0 10px pink;
+}
+
+.gallery img:hover{
+  transform:scale(1.15);
+  box-shadow:0 0 20px red;
+}
+
+/* Card */
+.card{
+  background:white;
+  margin:auto;
+  width:280px;
+  padding:20px;
+  border-radius:25px;
+  box-shadow:0 0 20px red;
+}
+
+.card p{color:#ff4d6d;font-size:17px;}
+
+.soft{font-size:70px;}
+
+/* Hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  color:red;
+  animation:rise 5s linear infinite;
+}
+@keyframes rise{
+  to{transform:translateY(-800px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 💍 PROPOSAL PAGE -->
+<div id="proposal" class="page active">
+  <div class="teddy">🧸</div>
+  <h1>Will You Be My Savi Ke Papa? 💖</h1>
+  <button onclick="showGallery()">YES 💘</button>
+  <button id="noBtn">NO ❌</button>
+</div>
+
+<!-- 🖼 GALLERY PAGE -->
+<div id="gallery" class="page">
+  <h1>Choose a Memory 💕</h1>
+  <div class="gallery">
+    <img src="love1.jpeg" onclick="openCard(1)">
+    <img src="love2.jpeg" onclick="openCard(2)">
+    <img src="love3.jpeg" onclick="openCard(3)">
+    <img src="love4.jpeg" onclick="openCard(4)">
+    <img src="love5.jpeg" onclick="openCard(5)">
+    <img src="love6.jpeg" onclick="openCard(6)">
+  </div>
+</div>
+
+<!-- 💌 CARD PAGE -->
+<div id="cardPage" class="page">
+  <div class="soft" id="softToy"></div>
+  <div class="card">
+    <p id="cardText"></p>
+    <button onclick="showGallery()">Try Another 💕</button>
+    <button onclick="shareText()">Share 📲</button>
+  </div>
+</div>
+
+<script>
+// Naughty NO button
+document.getElementById("noBtn").addEventListener("mouseover",function(){
+  this.innerText="YES 💘";
+});
+
+// Page switching
+function showGallery(){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("gallery").classList.add("active");
+}
+
+function openCard(num){
+  const texts=[
+    "Shona I love you mera babyyy... hum jaise abhi sath me hai hamesha aise hi sath me rahenge 💖",
+    "Aapki bohot yaad aati hai shona 😘🥺",
+    "Tomorrow is chocolate day... hamko chocolate chahiye 🥰🍫",
+    "Will you be mine 💗🙈🥰",
+    "Haye mere savi ke papa kya lagte ho aap... mera dil aa gaya 😍",
+    "Babyyyyyyy I love you ❤️❤️❤️❤️"
+  ];
+  const toys=["🧸","🐻","🍫🐻","🧸💗","🐼","🐰"];
+
+  document.getElementById("cardText").innerText=texts[num-1];
+  document.getElementById("softToy").innerText=toys[num-1];
+
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("cardPage").classList.add("active");
+}
+
+// Share
+function shareText(){
+  const text=document.getElementById("cardText").innerText;
+  if(navigator.share){
+    navigator.share({text:text});
+  }else{
+    alert("Copy this for Insta Story 💕:\n\n"+text);
+  }
+}
+
+// Floating hearts
+function heart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(Math.random()*3+2)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+}
+setInterval(heart,300);
+</script>
+
+</body>
+</html>
